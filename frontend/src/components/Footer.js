@@ -65,7 +65,7 @@ export default function Footer() {
                 <ClapperIcon size={18} className="text-white" />
               </div>
               <span className="text-white font-black text-xl tracking-tight">
-                Cine<span className="text-netflix-red">AI</span>
+                Movie<span className="text-netflix-red">Hub</span>
               </span>
             </Link>
             <p className="text-gray-500 text-sm leading-relaxed mb-6 max-w-xs">
@@ -157,7 +157,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-600 text-xs">
-            © 2026 CineAI. All rights reserved.
+            © 2026 MovieHub. All rights reserved.
           </p>
 
           <div className="flex items-center gap-1.5">

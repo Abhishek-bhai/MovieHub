@@ -4,20 +4,59 @@ import { useAuth } from '../context/AuthContext';
 import MovieCard from '../components/MovieCard';
 import { Link } from 'react-router-dom';
 import { BookmarkIcon, FilmIcon } from '../components/icons';
+import { SkeletonGrid, SlowNetworkCard, CachedDataBanner } from '../components/NetworkErrorSystem';
+import { getFromOfflineCache, getCacheTimestamp } from '../hooks/useNetworkStatus';
+import { useNetworkStatus } from '../hooks/useNetworkStatus';
 
 export default function Watchlist() {
   const { user } = useAuth();
+  const { isOnline } = useNetworkStatus();
   const [movies, setMovies] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isSlowNetwork, setIsSlowNetwork] = useState(false);
+  const [fromCache, setFromCache] = useState(false);
+  const [cacheTime, setCacheTime] = useState(null);
 
   useEffect(() => {
     if (!user) return;
-    getWatchlist().then(async (res) => {
-      const details = await Promise.all(res.data.map((item) => getMovieDetail(item.movie_id)));
-      setMovies(details.map((d) => d.data));
+
+    // Slow-network timer
+    const slowTimer = setTimeout(() => setIsSlowNetwork(true), 8000);
+
+    if (!isOnline) {
+      // Serve from cache immediately
+      const cached = getFromOfflineCache('watchlist');
+      if (cached) {
+        setMovies(cached.map((item) => ({ id: item.movie_id })));
+        setFromCache(true);
+        setCacheTime(getCacheTimestamp('watchlist'));
+      }
       setLoading(false);
-    });
-  }, [user]);
+      clearTimeout(slowTimer);
+      return;
+    }
+
+    getWatchlist()
+      .then(async (res) => {
+        clearTimeout(slowTimer);
+        const details = await Promise.all(res.data.map((item) => getMovieDetail(item.movie_id)));
+        setMovies(details.map((d) => d.data).filter(Boolean));
+        setLoading(false);
+      })
+      .catch(() => {
+        clearTimeout(slowTimer);
+        // Fallback to cache on error
+        const cached = getFromOfflineCache('watchlist');
+        if (cached) {
+          setMovies(cached.map((item) => ({ id: item.movie_id })));
+          setFromCache(true);
+          setCacheTime(getCacheTimestamp('watchlist'));
+        }
+        setLoading(false);
+      });
+
+    return () => clearTimeout(slowTimer);
+  }, [user, isOnline]);
 
   if (!user) {
     return (
@@ -34,7 +73,6 @@ export default function Watchlist() {
 
   return (
     <div className="min-h-screen bg-[#0f0f0f] pt-24 px-6 md:px-10 pb-16">
-
       {/* Header */}
       <div className="flex items-center gap-3 mb-2">
         <div className="w-9 h-9 rounded-xl flex items-center justify-center"
@@ -43,12 +81,14 @@ export default function Watchlist() {
         </div>
         <h1 className="text-3xl font-black text-white">My Watchlist</h1>
       </div>
-      <p className="text-gray-500 text-sm mb-8 ml-12">{movies.length} movies saved</p>
+      <p className="text-gray-500 text-sm mb-6 ml-12">{movies.length} movies saved</p>
+
+      {fromCache && <CachedDataBanner savedAt={cacheTime} />}
 
       {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {[...Array(6)].map((_, i) => <div key={i} className="h-64 bg-zinc-800/60 rounded-xl animate-pulse" />)}
-        </div>
+        isSlowNetwork
+          ? <SlowNetworkCard onRetry={() => window.location.reload()} />
+          : <SkeletonGrid count={6} />
       ) : movies.length === 0 ? (
         <div className="text-center py-20">
           <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
@@ -62,7 +102,7 @@ export default function Watchlist() {
         </div>
       ) : (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {movies.map((movie) => <MovieCard key={movie.id} movie={movie} inWatchlist={true} />)}
+          {movies.map((movie) => movie?.id && <MovieCard key={movie.id} movie={movie} inWatchlist={true} />)}
         </div>
       )}
     </div>

@@ -21,18 +21,24 @@ export default function MovieDetail() {
   const [showFullOverview, setShowFullOverview] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
     window.scrollTo(0, 0);
-    Promise.all([getMovieDetail(id), getSimilar(id)]).then(([m, s]) => {
+    const controller = new AbortController();
+    const sig = controller.signal;
+    setLoading(true);
+    Promise.all([getMovieDetail(id), getSimilar(id, sig)]).then(([m, s]) => {
       setMovie(m.data);
-      setSimilar(s.data || []);
+      setSimilar(Array.isArray(s.data) ? s.data : (s.data?.results || []));
       setLoading(false);
     });
+    return () => controller.abort();
   }, [id]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
-    if (user && id) addHistory(parseInt(id));
+    if (!user || !id) return;
+    let ignore = false;
+    addHistory(parseInt(id)).catch(() => {});
+    return () => { ignore = true; };
   }, [id]);
 
   const handleWatchlist = async () => {

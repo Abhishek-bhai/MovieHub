@@ -14,9 +14,9 @@ export default function Dashboard() {
 
   useEffect(() => {
     if (!user) return;
-    Promise.all([getHistory(), getWatchlist()]).then(([h, w]) => {
-      const history = h.data || [];
-      const watchlist = w.data || [];
+    Promise.allSettled([getHistory(), getWatchlist()]).then(([h, w]) => {
+      const history = h.status === 'fulfilled' ? (h.value.data || []) : [];
+      const watchlist = w.status === 'fulfilled' ? (w.value.data || []) : [];
       const genreCount = {};
       history.forEach(() => {
         ['Action', 'Drama', 'Comedy'].forEach(g => { genreCount[g] = (genreCount[g] || 0) + 1; });

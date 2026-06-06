@@ -61,7 +61,7 @@ export default function Navbar() {
               <ClapperIcon size={18} className="text-white" />
             </div>
             <span className="text-white font-black text-xl tracking-tight">
-              Cine<span className="text-netflix-red">AI</span>
+              Movie<span className="text-netflix-red">Hub</span>
             </span>
           </Link>
 
@@ -116,13 +116,21 @@ export default function Navbar() {
                 <button onClick={() => setShowMenu(!showMenu)}
                   className="flex items-center gap-2 hover:opacity-90 transition"
                 >
-                  <div className="w-9 h-9 rounded-xl flex items-center justify-center font-black text-white text-sm"
+                  <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center font-black text-white text-sm flex-shrink-0"
                     style={{
                       background: 'linear-gradient(135deg, #E50914, #b20710)',
                       boxShadow: '0 0 15px rgba(229,9,20,0.35)',
                     }}
                   >
-                    {user.username?.[0]?.toUpperCase()}
+                    {user.avatar ? (
+                      <img
+                        src={user.avatar.startsWith('http') ? user.avatar : `http://localhost:8000${user.avatar}`}
+                        alt={user.username}
+                        className="w-full h-full object-cover"
+                        onError={(e) => { e.target.style.display='none'; e.target.nextSibling.style.display='flex'; }}
+                      />
+                    ) : null}
+                    <span style={{display: user.avatar ? 'none' : 'flex'}}>{user.username?.[0]?.toUpperCase()}</span>
                   </div>
                 </button>
 

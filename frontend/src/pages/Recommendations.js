@@ -11,16 +11,19 @@ export default function Recommendations() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const controller = new AbortController();
+    const sig = controller.signal;
     const fetchData = async () => {
-      const [t] = await Promise.all([getTrending()]);
-      setTrending(t.data);
+      const [t] = await Promise.all([getTrending(sig)]);
+      setTrending(t?.data || []);
       if (user) {
         const p = await getPersonalized();
-        setPersonalized(p.data);
+        setPersonalized(p?.data || []);
       }
       setLoading(false);
     };
     fetchData();
+    return () => controller.abort();
   }, [user]);
 
   if (!user) {

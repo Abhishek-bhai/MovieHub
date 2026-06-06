@@ -11,11 +11,16 @@ export default function Movies() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    Promise.all([getGenres(), getTrending()]).then(([g, t]) => {
-      setGenres(g.data || []);
-      setMovies(t.data || []);
+    const controller = new AbortController();
+    const sig = controller.signal;
+    Promise.all([getGenres(sig), getTrending(sig)]).then(([g, t]) => {
+      const genres = Array.isArray(g.data) ? g.data : (g.data?.genres || []);
+      const movies = Array.isArray(t.data) ? t.data : (t.data?.results || []);
+      setGenres(genres);
+      setMovies(movies);
       setLoading(false);
     });
+    return () => controller.abort();
   }, []);
 
   const handleGenre = async (genre) => {

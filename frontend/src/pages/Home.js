@@ -44,6 +44,7 @@ const SECTIONS = [
 export default function Home() {
   const { user } = useAuth();
   const [data, setData] = useState({ trending: [], topRated: [], action: [], comedy: [], scifi: [], animation: [] });
+  const [errors, setErrors] = useState({});
   const [personalized, setPersonalized] = useState([]);
   const [moodMovies, setMoodMovies] = useState([]);
   const [selectedMood, setSelectedMood] = useState(null);
@@ -51,16 +52,44 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
+  // Fetch all public movie data once on mount — no user dependency so auth re-renders don't cancel requests
   useEffect(() => {
+    let cancelled = false;
+
     Promise.all([
       getTrending(), getTopRated(),
       getByGenre(28), getByGenre(35), getByGenre(878), getByGenre(16),
     ]).then(([t, r, a, c, s, an]) => {
+      if (cancelled) return;
       const trending = t.data || [];
-      setData({ trending, topRated: r.data || [], action: a.data || [], comedy: c.data || [], scifi: s.data || [], animation: an.data || [] });
-      setHero(trending[Math.floor(Math.random() * 5)]);
+      setData({
+        trending,
+        topRated: r.data || [],
+        action: a.data || [],
+        comedy: c.data || [],
+        scifi: s.data || [],
+        animation: an.data || [],
+      });
+      setErrors({
+        trending: t.error || null,
+        topRated: r.error || null,
+        action: a.error || null,
+        comedy: c.error || null,
+        scifi: s.error || null,
+        animation: an.error || null,
+      });
+      if (trending.length > 0) {
+        const heroIndex = Math.floor(Math.random() * Math.min(5, trending.length));
+        setHero(trending[heroIndex]);
+      }
       setLoading(false);
-    }).catch(() => setLoading(false));
+    }).catch(() => { if (!cancelled) setLoading(false); });
+
+    return () => { cancelled = true; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Fetch personalized recommendations separately — only when user is available
+  useEffect(() => {
     if (user) getPersonalized().then((res) => setPersonalized(res.data || []));
   }, [user]);
 
@@ -84,7 +113,11 @@ export default function Home() {
       {hero && (
         <div className="relative h-[90vh] overflow-hidden">
           <img src={getBackdropUrl(hero.backdrop_path) || getPosterUrl(hero.poster_path)}
-            alt={hero.title} className="w-full h-full object-cover" />
+            alt={hero.title} className="w-full h-full object-cover"
+            onError={(e) => {
+              if (hero.poster_path) e.target.src = getPosterUrl(hero.poster_path);
+            }}
+          />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(77deg,rgba(0,0,0,0.92) 0%,rgba(0,0,0,0.4) 60%,transparent 100%)' }} />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(0deg,#0f0f0f 0%,transparent 30%)' }} />
 
@@ -178,7 +211,7 @@ export default function Home() {
                 See All <ChevronRightIcon size={14} />
               </Link>
             </div>
-            <MovieRow title="" movies={data[key]} loading={loading} />
+            <MovieRow title="" movies={data[key]} loading={loading} error={errors[key]} />
           </div>
         ))}
 

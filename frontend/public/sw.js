@@ -1,13 +1,6 @@
 const CACHE_NAME = 'cineai-v1';
-const STATIC_ASSETS = ['/', '/index.html', '/static/js/main.js', '/static/css/main.css'];
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS).catch(() => {}))
-  );
-  self.skipWaiting();
-});
-
+self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
@@ -18,30 +11,38 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  // Cache TMDB images
-  if (e.request.url.includes('image.tmdb.org')) {
+  const url = e.request.url;
+
+  // Skip non-GET, chrome-extension, and API calls
+  if (
+    e.request.method !== 'GET' ||
+    url.startsWith('chrome-extension') ||
+    url.includes('localhost:8000') ||
+    url.includes('api.themoviedb.org')
+  ) {
+    return;
+  }
+
+  // Cache TMDB images only
+  if (url.includes('image.tmdb.org')) {
     e.respondWith(
       caches.open('cineai-images').then(async (cache) => {
         const cached = await cache.match(e.request);
         if (cached) return cached;
-        const res = await fetch(e.request).catch(() => null);
-        if (res) cache.put(e.request, res.clone());
-        return res;
+        try {
+          const res = await fetch(e.request);
+          if (res && res.status === 200) cache.put(e.request, res.clone());
+          return res;
+        } catch {
+          return cached || new Response('', { status: 404 });
+        }
       })
     );
     return;
   }
 
-  // Network first for API calls
-  if (e.request.url.includes('localhost:8000')) {
-    e.respondWith(
-      fetch(e.request).catch(() => caches.match(e.request))
-    );
-    return;
-  }
-
-  // Cache first for static assets
+  // Network first for everything else
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
+    fetch(e.request).catch(() => caches.match(e.request))
   );
 });

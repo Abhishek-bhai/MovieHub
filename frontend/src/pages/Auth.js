@@ -23,8 +23,11 @@ export default function Auth() {
       toast.success(isLogin ? 'Welcome back!' : 'Account created!');
       navigate('/');
     } catch (err) {
-      const msg = err.response?.data;
-      toast.error(typeof msg === 'string' ? msg : 'Something went wrong');
+      const data = err.response?.data;
+      const msg = typeof data === 'string'
+        ? data
+        : Object.values(data || {})?.[0]?.[0] || 'Something went wrong';
+      toast.error(msg);
     }
     setLoading(false);
   };
@@ -40,7 +43,7 @@ export default function Auth() {
       >
         <h1 className="text-3xl font-black text-white mb-2">{isLogin ? 'Sign In' : 'Sign Up'}</h1>
         <p className="text-gray-400 text-sm mb-8">
-          {isLogin ? 'Welcome back to CineAI' : 'Create your CineAI account'}
+          {isLogin ? 'Welcome back to MovieHub' : 'Create your MovieHub account'}
         </p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">

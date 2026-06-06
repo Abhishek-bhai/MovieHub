@@ -331,3 +331,172 @@ export const ShuffleIcon = ({ size = 22, className = '' }) => (
     <line x1="4" y1="4" x2="9" y2="9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
   </Icon>
 );
+
+export const UsersIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const ShieldIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const SettingsIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+  </Icon>
+);
+
+export const BarChartIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <line x1="18" y1="20" x2="18" y2="10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="12" y1="20" x2="12" y2="4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="6" y1="20" x2="6" y2="14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const TrashIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <polyline points="3 6 5 6 21 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    <path d="M19 6l-1 14H6L5 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    <path d="M10 11v6M14 11v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <path d="M9 6V4h6v2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const EditIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const PlusIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const EyeIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+    <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="1.6"/>
+  </Icon>
+);
+
+export const BanIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.6"/>
+    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const UploadIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <polyline points="16 16 12 12 8 16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+    <line x1="12" y1="12" x2="12" y2="21" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const ActivityIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const MessageSquareIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const AlertCircleIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.6"/>
+    <line x1="12" y1="8" x2="12" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="12" y1="16" x2="12.01" y2="16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const ToggleIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <rect x="1" y="5" width="22" height="14" rx="7" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+    <circle cx="16" cy="12" r="3" fill="currentColor"/>
+  </Icon>
+);
+
+export const KeyIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const LockIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const GlobeIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="1.6"/>
+    <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" strokeWidth="1.6"/>
+    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+  </Icon>
+);
+
+export const SunIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <circle cx="12" cy="12" r="5" stroke="currentColor" strokeWidth="1.6"/>
+    <line x1="12" y1="1" x2="12" y2="3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="12" y1="21" x2="12" y2="23" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="1" y1="12" x2="3" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="21" y1="12" x2="23" y2="12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const MoonIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const CalendarIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="1.6" fill="none"/>
+    <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const CheckIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <polyline points="20 6 9 17 4 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);
+
+export const XIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+    <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/>
+  </Icon>
+);
+
+export const ChevronDownIcon = ({ size = 22, className = '' }) => (
+  <Icon size={size} className={className}>
+    <polyline points="6 9 12 15 18 9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+  </Icon>
+);

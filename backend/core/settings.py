@@ -23,12 +23,13 @@ INSTALLED_APPS = [
     'users',
     'movies',
     'recommendations',
+    'ai_chat',
 ]
 
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
-    'whitenoise.middleware.WhiteNoiseMiddleware',
+    # 'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -107,5 +108,6 @@ CACHES = {
 }
 
 TMDB_API_KEY = os.getenv('TMDB_API_KEY', '')
+TMDB_READ_TOKEN = os.getenv('TMDB_READ_TOKEN', '')
 TMDB_BASE_URL = 'https://api.themoviedb.org/3'
 TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p/w500'

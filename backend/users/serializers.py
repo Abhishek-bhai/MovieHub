@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth import authenticate
-from .models import User, WatchHistory, Watchlist
+from .models import User, WatchHistory, Watchlist, LoginHistory
 
 
 class RegisterSerializer(serializers.ModelSerializer):
@@ -33,8 +33,13 @@ class LoginSerializer(serializers.Serializer):
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
-        fields = ['id', 'username', 'email', 'avatar', 'bio', 'favorite_genres', 'created_at']
-        read_only_fields = ['id', 'created_at']
+        fields = [
+            'id', 'username', 'email', 'avatar', 'cover_banner', 'bio',
+            'favorite_genres', 'favorite_actors', 'favorite_directors',
+            'preferred_language', 'ott_subscriptions', 'notification_preferences',
+            'privacy_settings', 'theme_preference', 'created_at', 'is_staff', 'is_active'
+        ]
+        read_only_fields = ['id', 'created_at', 'is_staff', 'is_active']
 
 
 class WatchHistorySerializer(serializers.ModelSerializer):
@@ -47,3 +52,9 @@ class WatchlistSerializer(serializers.ModelSerializer):
     class Meta:
         model = Watchlist
         fields = ['id', 'movie_id', 'added_at']
+
+
+class LoginHistorySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = LoginHistory
+        fields = ['id', 'ip_address', 'user_agent', 'login_at']
